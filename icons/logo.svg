@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1a1e26"/>
+      <stop offset="100%" stop-color="#0f1115"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="30" y1="20" x2="100" y2="110" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ff7d4d"/>
+      <stop offset="100%" stop-color="#ff6b35"/>
+    </linearGradient>
+    <linearGradient id="pen" x1="50" y1="25" x2="80" y2="105" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e4e6eb"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded square background -->
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+  <rect x="1.5" y="1.5" width="125" height="125" rx="26.5" stroke="url(#accent)" stroke-width="2.5" opacity="0.35"/>
+
+  <!-- Left brace { -->
+  <path d="M32 38 Q32 32, 38 32 L42 32 Q38 32, 38 38 L38 56 Q38 64, 30 64 Q38 64, 38 72 L38 90 Q38 96, 42 96 L38 96 Q32 96, 32 90"
+        stroke="url(#accent)" stroke-width="4" stroke-linecap="round" fill="none"/>
+
+  <!-- Right brace } -->
+  <path d="M96 38 Q96 32, 90 32 L86 32 Q90 32, 90 38 L90 56 Q90 64, 98 64 Q90 64, 90 72 L90 90 Q90 96, 86 96 L90 96 Q96 96, 96 90"
+        stroke="url(#accent)" stroke-width="4" stroke-linecap="round" fill="none"/>
+
+  <!-- Stylus / Pen shape (tilted) -->
+  <g transform="translate(64, 64) rotate(-35) translate(-64, -64)">
+    <!-- Pen body -->
+    <rect x="58" y="28" width="12" height="52" rx="2" fill="url(#pen)" opacity="0.95"/>
+    <!-- Pen tip -->
+    <polygon points="58,80 70,80 64,98" fill="url(#accent)"/>
+    <!-- Pen top cap -->
+    <rect x="58" y="25" width="12" height="8" rx="2" fill="url(#accent)" opacity="0.8"/>
+    <!-- Pen grip lines -->
+    <line x1="59" y1="55" x2="69" y2="55" stroke="#0f1115" stroke-width="1" opacity="0.3"/>
+    <line x1="59" y1="59" x2="69" y2="59" stroke="#0f1115" stroke-width="1" opacity="0.3"/>
+    <line x1="59" y1="63" x2="69" y2="63" stroke="#0f1115" stroke-width="1" opacity="0.3"/>
+  </g>
+
+  <!-- Small CSS dot accents -->
+  <circle cx="47" cy="48" r="2.5" fill="#ff6b35" opacity="0.6"/>
+  <circle cx="81" cy="80" r="2.5" fill="#ff6b35" opacity="0.6"/>
+</svg>

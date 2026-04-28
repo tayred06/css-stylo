@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1a1e26"/>
+      <stop offset="100%" stop-color="#0f1115"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="30" y1="20" x2="100" y2="110" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ff7d4d"/>
+      <stop offset="100%" stop-color="#ff6b35"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+
+  <!-- Stylized "S" pen stroke -->
+  <path d="M38 32 C70 32, 90 42, 90 56 C90 70, 38 70, 38 84 C38 96, 58 100, 90 100"
+        stroke="url(#accent)" stroke-width="14" stroke-linecap="round" fill="none"/>
+
+  <!-- Pen tip dot -->
+  <circle cx="90" cy="100" r="7" fill="#ffffff" opacity="0.9"/>
+</svg>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stylo</title>
+  <link rel="stylesheet" href="sidebar.css" />
+</head>
+<body>
+  <header class="cpb-header">
+    <div class="cpb-title">
+      <span class="cpb-logo">◆</span>
+      Stylo
+      <span class="cpb-badge" id="badge">0</span>
+    </div>
+    <button class="cpb-icon-btn" id="btn-pick" title="Sélectionner un élément sur la page (Ctrl+Shift+C)">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 1L13 6.5L8 8L6.5 13L3 1Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+    </button>
+  </header>
+
+  <nav class="cpb-tabs">
+    <button class="cpb-tab active" data-tab="elements">Éléments</button>
+    <button class="cpb-tab" data-tab="changes">Changements</button>
+    <button class="cpb-tab" data-tab="prompt">Prompt</button>
+  </nav>
+
+  <!-- ===== ÉLÉMENTS TAB ===== -->
+  <section class="cpb-panel active" data-panel="elements">
+    <div class="cpb-section">
+      <div class="cpb-dom-toolbar">
+        <button class="cpb-btn cpb-btn-sm" id="btn-refresh-tree">↻ Rafraîchir l'arbre</button>
+      </div>
+      <div class="cpb-dom-tree" id="dom-tree">
+        <div class="cpb-empty">Clique sur "Rafraîchir l'arbre" pour charger le DOM.</div>
+      </div>
+    </div>
+
+    <div class="cpb-divider"></div>
+
+    <div class="cpb-section cpb-section-styles">
+      <div class="cpb-section-header">
+        <span class="cpb-section-title">Styles</span>
+        <span class="cpb-selected-tag" id="selected-tag">—</span>
+      </div>
+      <div class="cpb-selected-selector" id="selected-selector"></div>
+
+      <div class="cpb-search-wrap">
+        <input type="text" class="cpb-input" id="filter-props" placeholder="Filtrer les propriétés…" spellcheck="false" />
+      </div>
+
+      <div class="cpb-props" id="props-list">
+        <div class="cpb-empty">Sélectionne un élément pour voir ses styles.</div>
+      </div>
+
+      <div class="cpb-add-row">
+        <input type="text" class="cpb-input cpb-input-half" id="new-prop" placeholder="propriété" spellcheck="false" />
+        <input type="text" class="cpb-input cpb-input-half" id="new-val" placeholder="valeur" spellcheck="false" />
+        <button class="cpb-btn cpb-btn-accent cpb-btn-sq" id="btn-add-prop">+</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CHANGEMENTS TAB ===== -->
+  <section class="cpb-panel" data-panel="changes">
+    <div class="cpb-changes" id="changes-list">
+      <div class="cpb-empty">Aucun changement.</div>
+    </div>
+    <div class="cpb-bottom-bar">
+      <button class="cpb-btn cpb-btn-ghost cpb-btn-sm" id="btn-clear-all">Tout effacer</button>
+    </div>
+  </section>
+
+  <!-- ===== PROMPT TAB ===== -->
+  <section class="cpb-panel" data-panel="prompt">
+    <div class="cpb-section">
+      <div class="cpb-section-title">Inclure dans le prompt</div>
+      <label class="cpb-check"><input type="checkbox" id="opt-css" checked /> Changements CSS</label>
+      <label class="cpb-check"><input type="checkbox" id="opt-url" /> URL de la page</label>
+      <label class="cpb-check"><input type="checkbox" id="opt-framework" /> Framework détecté</label>
+      <label class="cpb-check"><input type="checkbox" id="opt-path" /> Chemin du projet</label>
+      <input type="text" class="cpb-input cpb-indent" id="project-path" placeholder="/chemin/vers/mon-projet" spellcheck="false" />
+      <label class="cpb-check"><input type="checkbox" id="opt-screenshot" /> Note "screenshot joint"</label>
+    </div>
+
+    <div class="cpb-section">
+      <div class="cpb-section-title">Contexte additionnel</div>
+      <textarea class="cpb-textarea" id="extra-context" rows="3" placeholder="Conventions, système de design, etc."></textarea>
+    </div>
+
+    <div class="cpb-section">
+      <div class="cpb-section-title">Suite du prompt</div>
+      <textarea class="cpb-textarea" id="followup" rows="5" placeholder="Ce que Claude doit faire après les changements…"></textarea>
+    </div>
+
+    <div class="cpb-prompt-actions">
+      <button class="cpb-btn cpb-btn-ghost" id="btn-preview">Aperçu</button>
+      <button class="cpb-btn" id="btn-copy">📋 Copier</button>
+      <button class="cpb-btn cpb-btn-primary" id="btn-claude">→ Ouvrir Claude</button>
+    </div>
+
+    <div class="cpb-status" id="status"></div>
+
+    <div class="cpb-preview-overlay" id="preview-overlay">
+      <div class="cpb-preview-bar">
+        <span>Aperçu</span>
+        <button class="cpb-icon-btn" id="btn-close-preview">×</button>
+      </div>
+      <pre class="cpb-preview-text" id="preview-text"></pre>
+    </div>
+  </section>
+
+  <script src="sidebar.js"></script>
+</body>
+</html>
